@@ -169,3 +169,34 @@ Your code is graded **automatically**, out of 100 points (the points of each tas
   the Postgres provider, psycopg2, pendulum, pandas). You don't need pandas this week.
 - AI tools are allowed for learning and help. You must be able to explain every line in the defense.
 - Questions: ask in the discussion group. Answers are shared with everyone.
+
+## Screenshots
+
+All 14 runs in Docker: 13 succeeded. The run of 8 December (business day 7 December) fails at
+`check_quality` because store S08 has too many rejected rows, so its mart and report are not published.
+
+### DAG
+
+| Graph | All runs |
+|---|---|
+| ![DAG graph](screenshots/01_graph.png) | ![All 14 runs](screenshots/02_grid_all_runs.png) |
+
+| Run list | DAG settings | DAG code |
+|---|---|---|
+| ![Run list](screenshots/03_runs_list.png) | ![DAG settings](screenshots/04_dag_details.png) | ![DAG code](screenshots/05_dag_code.png) |
+
+### Failed day: the quality gate
+
+![check_quality fails with HIGH_REJECTS:S08](screenshots/13_failed_day_check_quality.png)
+
+### Task logs (run of 6 December)
+
+| Task | Log |
+|---|---|
+| `wait_for_sales` | ![wait_for_sales](screenshots/06_wait_for_sales.png) |
+| `create_tables` | ![create_tables](screenshots/07_create_tables.png) |
+| `load_sales` | ![load_sales](screenshots/08_load_sales.png) |
+| `load_sales` (XCom) | ![load_sales XCom](screenshots/09_load_sales_xcom.png) |
+| `check_quality` | ![check_quality](screenshots/10_check_quality.png) |
+| `build_daily_summary` | ![build_daily_summary](screenshots/11_build_daily_summary.png) |
+| `write_report` | ![write_report](screenshots/12_write_report.png) |
